@@ -169,6 +169,10 @@ code {
   border-radius: 4px;
 }
 
+/* First name as on the CV: present, but lighter than the name in use */
+.name-soft { opacity: 0.55; }
+.name-main { white-space: nowrap; }
+
 .icon {
   width: 1.05em;
   height: 1.05em;
@@ -285,6 +289,7 @@ code {
   bottom: -2px;
   height: 2px;
   background: var(--header-accent);
+  view-transition-name: menu-line;
 }
 
 .theme-toggle {
@@ -339,9 +344,9 @@ code {
 /* ---------- Profile sidebar ---------- */
 
 /* Stick only when the whole card fits under the bar (~104px + card height); on shorter
-   screens a stuck card would hide its own Email and CV links. Raise to ~43em if a fifth
+   screens a stuck card would hide its own Email and CV links. Raise to ~45em if a fifth
    profile link (ORCID, Google Scholar) is added. */
-@media (min-height: 41em) {
+@media (min-height: 43em) {
   .profile {
     position: sticky;
     top: 104px;
@@ -413,6 +418,36 @@ code {
 }
 /* The icon fades with its label */
 .profile-links .icon { color: var(--muted); transition: color 150ms ease-out; }
+
+.has-copy { display: flex; align-items: center; }
+.copy-email {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.4rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+/* Invisible padding so the tap target is ~44px */
+.copy-email::before { content: ""; position: absolute; inset: -10px; }
+.copy-email:active { transform: scale(0.9); transition: transform 100ms ease-out; }
+.copy-email > span { display: inline-flex; }
+.copy-email .when-copied { display: none; }
+.copy-email.is-copied .when-copied { display: inline-flex; }
+.copy-email.is-copied .when-idle { display: none; }
+.copy-email.is-copied .icon { color: var(--link); }
+.copy-status {
+  position: absolute;
+  left: 100%;
+  margin-left: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--link);
+}
 
 /* ---------- Page elements ---------- */
 
@@ -636,12 +671,15 @@ code {
   .profile-meta a:hover,
   .profile-links a:hover,
   .profile-links a:hover .icon { color: var(--link); }
+  .copy-email:hover { background: var(--header-hover); }
+  .copy-email:hover .icon { color: var(--link); }
   .tag-link:hover { background: var(--surface); border-color: var(--link-underline); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .theme-toggle:active { transform: none; }
+  .theme-toggle:active, .copy-email:active { transform: none; }
+  .site-nav a[aria-current="page"]::after { view-transition-name: none; }
   .pub-abstract[open]::details-content { transition: none; }
 }
 
@@ -653,6 +691,7 @@ code {
     border-bottom-color: var(--muted);
   }
   .theme-toggle { border-color: var(--muted); }
+  .name-soft { opacity: 0.75; }
   .tag-link, .tag-link:hover { border-color: var(--link); }
   a { text-decoration-color: currentColor; }
 }
@@ -665,17 +704,27 @@ code {
   }
 }
 
-/* The toggle needs JavaScript */
+/* These buttons need JavaScript */
 @media (scripting: none) {
-  .theme-toggle { display: none; }
+  .theme-toggle, .copy-email { display: none; }
 }
 
 /* Theme switch: one 400ms cross-fade instead of an instant white <-> dark jump */
-::view-transition-group(root),
-::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
   animation-duration: 400ms;
   animation-timing-function: ease-in-out;
+}
+
+/* Between pages: the text cross-fades and the menu underline slides to the new page.
+   Browsers without cross-page transitions just load the page as usual. */
+@view-transition { navigation: auto; types: page; }
+:root:active-view-transition-type(page)::view-transition-group(*),
+:root:active-view-transition-type(page)::view-transition-old(*),
+:root:active-view-transition-type(page)::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
 }
 
 /* ---------- Print ---------- */

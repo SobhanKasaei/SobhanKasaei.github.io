@@ -9,7 +9,7 @@ Most content lives in YAML files, so an update is usually a one-line edit:
 
 | What | File |
 |---|---|
-| Name, links, photo, CV path | `_config.yml` (`author:`) |
+| Name (`name_prefix` is the gray part), links, photo, CV path | `_config.yml` (`author:`) |
 | Navigation menu | `_config.yml` (`navigation:`) |
 | Bio and research interests | `index.md` |
 | Papers (status, optional venue and abstract) | `_data/publications.yml` |

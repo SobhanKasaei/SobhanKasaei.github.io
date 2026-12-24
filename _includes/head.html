@@ -2,6 +2,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo %}
+  {%- if page.url == "/" %}
+  {% include person.html %}
+  {%- endif %}
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     try {
