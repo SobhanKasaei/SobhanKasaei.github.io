@@ -11,6 +11,7 @@ locale: en_US
 
 author:
   name: Sobhan Kasaei
+  name_prefix: Mohammad  # shown in gray before the name, as on the CV
   email: sobhan.kasa@gmail.com
   role: B.Sc. in Industrial Engineering
   minor: Minor in Economics

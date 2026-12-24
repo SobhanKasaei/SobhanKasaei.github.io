@@ -1,0 +1,34 @@
+{%- comment -%} Tells search engines the site is about a person; nothing here is visible. {%- endcomment -%}
+{%- assign a = site.author -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ '/' | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ a.name | jsonify }},
+    {%- if a.name_prefix %}
+    "alternateName": {{ a.name_prefix | append: " " | append: a.name | jsonify }},
+    {%- endif %}
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ a.avatar | absolute_url | jsonify }},
+    "description": {{ site.description | strip | jsonify }},
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": {{ a.affiliation | jsonify }},
+      "url": {{ a.affiliation_url | jsonify }}
+    },
+    "sameAs": [
+      {%- if a.google_scholar %}
+      {{ a.google_scholar | jsonify }},
+      {%- endif %}
+      {%- if a.orcid %}
+      {{ a.orcid | prepend: "https://orcid.org/" | jsonify }},
+      {%- endif %}
+      {{ a.linkedin | prepend: "https://www.linkedin.com/in/" | append: "/" | jsonify }},
+      {{ a.github | prepend: "https://github.com/" | jsonify }}
+    ]
+  }
+}
+</script>

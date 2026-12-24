@@ -2,7 +2,7 @@
 <aside class="profile" aria-label="Profile">
   <img class="profile-photo" src="{{ a.avatar | relative_url }}" alt="Photo of {{ a.name }}" width="400" height="400">
   <div class="profile-text">
-    <p class="profile-name">{{ a.name }}</p>
+    <p class="profile-name">{% include name.html %}</p>
     <p class="profile-role">{{ a.role }}<br>{{ a.minor }}</p>
     <ul class="profile-meta">
       <li>{% include icon.html name="building" %}<a href="{{ a.affiliation_url }}">{{ a.affiliation }}</a></li>
@@ -10,7 +10,13 @@
     </ul>
   </div>
   <ul class="profile-links">
-    <li><a href="mailto:{{ a.email }}" data-print="{{ a.email }}">{% include icon.html name="mail" %}<span>Email</span></a></li>
+    <li><a href="mailto:{{ a.email }}" data-print="{{ a.email }}">{% include icon.html name="mail" %}<span>Email</span></a>
+      <button class="copy-email no-print" type="button" data-copy="{{ a.email }}" aria-label="Copy email address" title="Copy email address">
+        <span class="when-idle">{% include icon.html name="copy" %}</span>
+        <span class="when-copied">{% include icon.html name="check" %}</span>
+        <span class="copy-status" role="status"></span>
+      </button>
+    </li>
     {%- if a.google_scholar %}
     <li><a href="{{ a.google_scholar }}">{% include icon.html name="scholar" %}<span>Google Scholar</span></a></li>
     {%- endif %}

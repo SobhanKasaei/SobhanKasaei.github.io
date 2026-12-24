@@ -1,6 +1,6 @@
 <header class="masthead">
   <div class="masthead-inner">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="site-title" href="{{ '/' | relative_url }}">{% include name.html %}</a>
     <nav class="site-nav" aria-label="Main">
       {%- for item in site.navigation %}
         {%- assign is_current = false %}

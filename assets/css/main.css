@@ -5,18 +5,25 @@
 
 /* Self-hosted fonts (SIL Open Font License), latin subset */
 @font-face {
-  font-family: "Inter";
+  font-family: "STIX Two Text";
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/inter-latin.woff2") format("woff2");
+  src: url("../fonts/stix-two-text-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Source Serif 4";
-  font-style: normal;
-  font-weight: 500 600;
+  font-family: "STIX Two Text";
+  font-style: italic;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
+  src: url("../fonts/stix-two-text-latin-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin.woff2") format("woff2");
 }
 
 :root {
@@ -42,8 +49,9 @@
   --header-control: #cfd5dd;
   --header-hover: rgba(47, 102, 168, 0.12);
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  /* Serif for everything that is read; sans for the bar, sidebar, buttons and footer */
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "STIX Two Text", Georgia, "Times New Roman", serif;
 
   --page-width: 70rem;
   --content-width: 45rem;
@@ -93,16 +101,16 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
   line-height: 1.7;
-  font-feature-settings: "kern", "liga", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+.masthead, .profile, .site-footer, .tag-link, .skip-link { font-family: var(--font-sans); }
+
 h1, h2, h3, h4 {
-  font-family: var(--font-serif);
   color: var(--heading);
   font-weight: 600;
   line-height: 1.25;
@@ -118,7 +126,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.18rem;
+  font-size: 1.25rem;
   margin: 2rem 0 0.6rem;
 }
 
@@ -168,6 +176,10 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+
+/* First name as on the CV: present, but lighter than the name in use */
+.name-soft { opacity: 0.55; }
+.name-main { white-space: nowrap; }
 
 .icon {
   width: 1.05em;
@@ -266,7 +278,7 @@ code {
 .site-nav a {
   position: relative;
   padding: 0.35rem 0.7rem;
-  font-size: 0.94rem;
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--header-text);
@@ -285,6 +297,7 @@ code {
   bottom: -2px;
   height: 2px;
   background: var(--header-accent);
+  view-transition-name: menu-line;
 }
 
 .theme-toggle {
@@ -339,9 +352,9 @@ code {
 /* ---------- Profile sidebar ---------- */
 
 /* Stick only when the whole card fits under the bar (~104px + card height); on shorter
-   screens a stuck card would hide its own Email and CV links. Raise to ~43em if a fifth
+   screens a stuck card would hide its own Email and CV links. Raise to ~45em if a fifth
    profile link (ORCID, Google Scholar) is added. */
-@media (min-height: 41em) {
+@media (min-height: 43em) {
   .profile {
     position: sticky;
     top: 104px;
@@ -372,7 +385,7 @@ code {
 
 .profile-role {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.5;
   margin: 0 0 1rem;
 }
@@ -382,7 +395,7 @@ code {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.98rem;
 }
 
 .profile-meta li,
@@ -414,6 +427,36 @@ code {
 /* The icon fades with its label */
 .profile-links .icon { color: var(--muted); transition: color 150ms ease-out; }
 
+.profile-links li { display: flex; align-items: center; }
+.copy-email {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.4rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+/* Invisible padding so the tap target is ~44px */
+.copy-email::before { content: ""; position: absolute; inset: -10px; }
+.copy-email:active { transform: scale(0.9); transition: transform 100ms ease-out; }
+.copy-email > span { display: inline-flex; }
+.copy-email .when-copied { display: none; }
+.copy-email.is-copied .when-copied { display: inline-flex; }
+.copy-email.is-copied .when-idle { display: none; }
+.copy-email.is-copied .icon { color: var(--link); }
+.copy-status {
+  position: absolute;
+  left: 100%;
+  margin-left: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--link);
+}
+
 /* ---------- Page elements ---------- */
 
 .page-title {
@@ -425,7 +468,7 @@ code {
 
 .lead {
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 1.05em;
   margin-bottom: 2rem;
 }
 
@@ -454,7 +497,7 @@ code {
   margin: 0;
   flex-shrink: 0;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.9em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -462,12 +505,12 @@ code {
 .entry-sub {
   margin: 0.1rem 0 0.4rem;
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: 0.96em;
 }
 
 .entry-body {
   margin: 0;
-  font-size: 0.97rem;
+  font-size: 0.96em;
 }
 
 /* Publications */
@@ -485,10 +528,10 @@ code {
 }
 
 .pub p { margin: 0; }
-.pub-title { font-weight: 600; color: var(--heading); line-height: 1.45; }
-.pub-authors { font-size: 0.95rem; margin-top: 0.2rem !important; }
+.pub-title { font-weight: 600; color: var(--heading); line-height: 1.45; text-wrap: pretty; }
+.pub-authors { font-size: 0.95em; margin-top: 0.2rem !important; }
 .pub-authors strong { font-weight: 600; }
-.pub-venue { color: var(--muted); font-size: 0.92rem; }
+.pub-venue { color: var(--muted); font-size: 0.92em; }
 .pub-authors, .pub-venue, .entry-sub, .entry-body { line-height: 1.5; }
 
 .pub-links {
@@ -502,7 +545,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   line-height: 1.5;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
@@ -525,7 +568,7 @@ code {
 .pub-abstract > p {
   margin: 0.6rem 0 0.2rem;
   max-width: 40rem;
-  font-size: 0.94rem;
+  font-size: 0.96em;
   line-height: 1.6;
 }
 /* Opens with a short fade, closes instantly; browsers without ::details-content just open */
@@ -543,7 +586,7 @@ code {
   padding: 1.5rem 24px 2.5rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 .site-footer p { margin: 0; }
 
@@ -613,7 +656,7 @@ code {
     flex-wrap: wrap;
     row-gap: 0.15rem;
   }
-  .site-nav a { padding: 0.35rem 0.6rem; font-size: 0.92rem; }
+  .site-nav a { padding: 0.35rem 0.6rem; font-size: 0.98rem; }
   .site-nav a[aria-current="page"]::after { left: 0.6rem; right: 0.6rem; bottom: 0; }
 
   .theme-toggle { order: 2; margin-left: auto; flex-shrink: 0; width: 32px; height: 32px; }
@@ -627,6 +670,11 @@ code {
   .entry-head { flex-direction: column; gap: 0; }
 }
 
+/* Smallest phones: keep the name and the theme button on one row */
+@media (max-width: 22em) {
+  .site-title { font-size: 1.12rem; }
+}
+
 /* Hover is for devices that can hover; touch gets :active feedback instead */
 @media (hover: hover) {
   a:hover { text-decoration-color: currentColor; }
@@ -636,12 +684,15 @@ code {
   .profile-meta a:hover,
   .profile-links a:hover,
   .profile-links a:hover .icon { color: var(--link); }
+  .copy-email:hover { background: var(--header-hover); }
+  .copy-email:hover .icon { color: var(--link); }
   .tag-link:hover { background: var(--surface); border-color: var(--link-underline); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .theme-toggle:active { transform: none; }
+  .theme-toggle:active, .copy-email:active { transform: none; }
+  .site-nav a[aria-current="page"]::after { view-transition-name: none; }
   .pub-abstract[open]::details-content { transition: none; }
 }
 
@@ -653,6 +704,7 @@ code {
     border-bottom-color: var(--muted);
   }
   .theme-toggle { border-color: var(--muted); }
+  .name-soft { opacity: 0.75; }
   .tag-link, .tag-link:hover { border-color: var(--link); }
   a { text-decoration-color: currentColor; }
 }
@@ -665,17 +717,27 @@ code {
   }
 }
 
-/* The toggle needs JavaScript */
+/* These buttons need JavaScript */
 @media (scripting: none) {
-  .theme-toggle { display: none; }
+  .theme-toggle, .copy-email { display: none; }
 }
 
 /* Theme switch: one 400ms cross-fade instead of an instant white <-> dark jump */
-::view-transition-group(root),
-::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
   animation-duration: 400ms;
   animation-timing-function: ease-in-out;
+}
+
+/* Between pages: the text cross-fades and the menu underline slides to the new page.
+   Browsers without cross-page transitions just load the page as usual. */
+@view-transition { navigation: auto; types: page; }
+:root:active-view-transition-type(page)::view-transition-group(*),
+:root:active-view-transition-type(page)::view-transition-old(*),
+:root:active-view-transition-type(page)::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
 }
 
 /* ---------- Print ---------- */
