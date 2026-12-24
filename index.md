@@ -6,7 +6,7 @@ permalink: /
 
 My background is in Industrial Engineering at [Sharif University of Technology](https://en.sharif.edu/) (B.Sc., 2021–&#8288;2026), with a minor in Economics.
 
-I work at the intersection of operations research, stochastic modeling, and machine learning. What draws me most is **sequential decision-making under uncertainty**, where choices are made step by step, outcomes are random, and every decision shapes the next one. These problems mirror, quite closely, the way we make decisions in everyday life. I am especially interested in their applications in economics and in the incentives behind those decisions.
+I like to take an economic intuition, turn it into a mathematical model, and see whether it holds. What draws me most is **sequential decision-making under uncertainty**, where choices are made step by step, outcomes are random, and every decision shapes the next one. These problems mirror, quite closely, the way we make decisions in everyday life, and I am especially interested in the incentives behind those decisions.
 
 ## Research Interests
 
