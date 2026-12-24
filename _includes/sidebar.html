@@ -10,7 +10,7 @@
     </ul>
   </div>
   <ul class="profile-links">
-    <li class="has-copy"><a href="mailto:{{ a.email }}" data-print="{{ a.email }}">{% include icon.html name="mail" %}<span>Email</span></a>
+    <li><a href="mailto:{{ a.email }}" data-print="{{ a.email }}">{% include icon.html name="mail" %}<span>Email</span></a>
       <button class="copy-email no-print" type="button" data-copy="{{ a.email }}" aria-label="Copy email address" title="Copy email address">
         <span class="when-idle">{% include icon.html name="copy" %}</span>
         <span class="when-copied">{% include icon.html name="check" %}</span>
