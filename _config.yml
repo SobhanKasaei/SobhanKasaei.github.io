@@ -12,6 +12,8 @@ locale: en_US
 author:
   name: Sobhan Kasaei
   name_prefix: Mohammad  # shown in gray before the name, as on the CV
+  # Ways my name can appear in a paper's author list; these show in bold blue
+  paper_names: [S. Kasaei, M. S. Kasaei, M.S. Kasaei, Sobhan Kasaei, Mohammad Sobhan Kasaei]
   email: sobhan.kasa@gmail.com
   role: B.Sc. in Industrial Engineering
   minor: Minor in Economics
