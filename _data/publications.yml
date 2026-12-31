@@ -1,4 +1,4 @@
-# Each entry: title, authors (your name is bolded automatically), year, status, and optional fields.
+# Each entry: title, authors (your name turns bold blue in any position; its spellings are in _config.yml, paper_names), year, status, and optional fields.
 # status: In Preparation, Under Review, Accepted, Published, ...
 # venue (optional): journal or conference name, shown in italics before the status.
 # abstract (optional): 2-3 sentences; shown behind an "Abstract" button on the Publications page only.
